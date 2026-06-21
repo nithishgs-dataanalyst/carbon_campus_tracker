@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Carbon Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🌱 Personal Carbon Calculator</h1>
+
+    <div class="card">
+        <label>University Name</label>
+        <input type="text" id="university">
+
+        <label>🚗 Daily Car Distance (KM)</label>
+        <input type="range" min="0" max="100" value="0" id="car" oninput="updateValue('carValue', this.value)">
+        <div class="range-value" id="carValue">0 KM</div>
+
+        <label>🚌 Daily Bus Distance (KM)</label>
+        <input type="range" min="0" max="100" value="0" id="bus" oninput="updateValue('busValue', this.value)">
+        <div class="range-value" id="busValue">0 KM</div>
+
+        <label>⚡ Electricity Usage (kWh/day)</label>
+        <input type="range" min="0" max="50" value="0" id="electricity" oninput="updateValue('electricValue', this.value)">
+        <div class="range-value" id="electricValue">0 kWh</div>
+
+        <label>🗑 Waste Generated (kg/day)</label>
+        <input type="range" min="0" max="20" value="0" id="waste" oninput="updateValue('wasteValue', this.value)">
+        <div class="range-value" id="wasteValue">0 kg</div>
+
+        <label>🍔 Non-Veg Meals per Week</label>
+        <input type="range" min="0" max="21" value="0" id="food" oninput="updateValue('foodValue', this.value)">
+        <div class="range-value" id="foodValue">0 Meals</div>
+
+        <button class="btn-primary" onclick="calculateCarbon()">Calculate Carbon</button>
+
+        <div class="result-box" id="result" style="display:none;"></div>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <button onclick="goDashboard()">View Dashboard</button>
+    <button onclick="goReduction()">Reduction Plan</button>
+</div>
+
+<script>
+function updateValue(id, value) {
+    document.getElementById(id).innerText = value;
+}
+
+function calculateCarbon() {
+    let car = document.getElementById("car").value * 0.21;
+    let bus = document.getElementById("bus").value * 0.1;
+    let electricity = document.getElementById("electricity").value * 0.82;
+    let waste = document.getElementById("waste").value * 0.5;
+    let food = document.getElementById("food").value * 2;
+
+    let total = car + bus + electricity + waste + food;
+
+    localStorage.setItem("totalCarbon", total);
+    localStorage.setItem("carEmission", car);
+    localStorage.setItem("electricEmission", electricity);
+    localStorage.setItem("wasteEmission", waste);
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerText =
+        "Your Estimated Daily Carbon Footprint: " + total.toFixed(2) + " kg CO₂";
+}
+
+function goDashboard() {
+    window.location.href = "result.html";
+}
+
+function goReduction() {
+    window.location.href = "reduce.html";
+}
+</script>
+
+</body>
+</html>

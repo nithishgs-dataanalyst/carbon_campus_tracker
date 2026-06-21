@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Carbon Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>📊 Carbon Dashboard</h1>
+
+    <div class="stats-grid">
+        <div class="stat-card" id="totalStat"></div>
+        <div class="stat-card" id="carStat"></div>
+        <div class="stat-card" id="electricStat"></div>
+        <div class="stat-card" id="wasteStat"></div>
+    </div>
+
+    <!-- Bar Chart -->
+    <div class="chart-container">
+        <canvas id="carbonChart"></canvas>
+    </div>
+
+    <!-- AI Forecast -->
+    <div class="chart-container">
+        <h2 style="color: black;">🤖 AI Emission Forecast</h2>
+        <canvas id="predictionChart"></canvas>
+    </div>
+
+    <!-- AI Insights -->
+    <div class="card" id="aiInsights" style="margin:20px;padding:15px;background:#02ddfa;border-radius:10px;"></div>
+
+    <!-- Before vs After -->
+<div class="chart-container">
+    <h2 style="color: black;">📉 Before vs After Reduction</h2>
+    <canvas id="comparisonChart"></canvas>
+</div>
+
+</div>
+
+<div class="bottom-nav">
+    <button onclick="goCalculator()">Calculator</button>
+    <button onclick="goReduction()">Reduction Plan</button>
+</div>
+
+<script>
+
+// Convert to numbers
+let total = Number(localStorage.getItem("totalCarbon")) || 0;
+let car = Number(localStorage.getItem("carEmission")) || 0;
+let electric = Number(localStorage.getItem("electricEmission")) || 0;
+let waste = Number(localStorage.getItem("wasteEmission")) || 0;
+
+// Display Stats
+document.getElementById("totalStat").innerText = "Total: " + total + " kg";
+document.getElementById("carStat").innerText = "Transport: " + car + " kg";
+document.getElementById("electricStat").innerText = "Electricity: " + electric + " kg";
+document.getElementById("wasteStat").innerText = "Waste: " + waste + " kg";
+
+// ------------------ BAR CHART ------------------
+new Chart(document.getElementById("carbonChart"), {
+    type: "bar",
+    data: {
+        labels: ["Transport", "Electricity", "Waste"],
+        datasets: [{
+            label: "Carbon Emissions (kg)",
+            data: [car, electric, waste],
+            backgroundColor: ["#ff6b6b", "#4ecdc4", "#ffe66d"]
+        }]
+    }
+});
+
+// ------------------ PREDICTION ------------------
+let daily = total;
+let monthlyPrediction = daily * 30;
+let yearlyPrediction = daily * 365;
+
+new Chart(document.getElementById("predictionChart"), {
+    type: "line",
+    data: {
+        labels: ["Today", "1 Month", "1 Year"],
+        datasets: [{
+            label: "Predicted Emissions (kg)",
+            data: [daily, monthlyPrediction, yearlyPrediction],
+            borderColor: "#ff4757",
+            fill: false
+        }]
+    }
+});
+
+// ------------------ AI INSIGHTS ------------------
+let highestSource = Math.max(car, electric, waste);
+let sourceName = "Transport";
+
+if (highestSource === electric) sourceName = "Electricity";
+if (highestSource === waste) sourceName = "Waste";
+
+document.getElementById("aiInsights").innerHTML =
+    "🔍 <b>AI Insight:</b> Your highest emission source is <b>" + 
+    sourceName + "</b>. Reducing this can significantly lower your carbon footprint.";
+
+// ------------------ REDUCTION SIMULATION ------------------
+let reductionPercent = 0.20; // 20% example
+let reducedTotal = total - (total * reductionPercent);
+
+new Chart(document.getElementById("comparisonChart"), {
+    type: "bar",
+    data: {
+        labels: ["Current Emission", "After 20% Reduction"],
+        datasets: [{
+            label: "Carbon (kg)",
+            data: [total, reducedTotal],
+            backgroundColor: ["#ff6b6b", "#2ed573"]
+        }]
+    }
+});
+
+function goCalculator() {
+    window.location.href = "calculator.html";
+}
+
+function goReduction() {
+    window.location.href = "reduce.html";
+}
+// ================= AI INTELLIGENCE ENGINE =================
+
+let sustainabilityScore = 100 - (daily * 2);
+if (sustainabilityScore < 0) sustainabilityScore = 0;
+
+let riskLevel = "";
+let riskColor = "";
+
+if (daily < 10) {
+    riskLevel = "Low Risk 🟢";
+    riskColor = "green";
+} 
+else if (daily < 25) {
+    riskLevel = "Moderate Risk 🟡";
+    riskColor = "orange";
+} 
+else {
+    riskLevel = "High Risk 🔴";
+    riskColor = "red";
+}
+
+// Smart reduction simulation (20% car reduction)
+let improvedDaily = daily - (car * 0.2);
+let improvedMonthly = improvedDaily * 30;
+
+// Show AI Insights
+document.getElementById("aiInsights").innerHTML = `
+<h2>🤖 AI Sustainability Insights</h2>
+<p>🌍 Sustainability Score: <b>${sustainabilityScore.toFixed(0)} / 100</b></p>
+<p>⚠ Risk Level: <b style="color:${riskColor};">${riskLevel}</b></p>
+<p>💡 AI Suggestion: Reduce car usage by 20% to lower monthly emissions by 
+<b>${((car * 0.2) * 30).toFixed(2)} kg CO₂</b></p>
+<p>📊 Estimated New Monthly Emission: <b>${improvedMonthly.toFixed(2)} kg CO₂</b></p>
+`;
+
+// ================= BEFORE vs AFTER GRAPH =================
+
+new Chart(document.getElementById("comparisonChart"), {
+    type: "bar",
+    data: {
+        labels: ["Current Monthly", "After 20% Car Reduction"],
+        datasets: [{
+            label: "CO₂ Emission (kg)",
+            data: [monthlyPrediction, improvedMonthly],
+            backgroundColor: ["#ff6b6b", "#2ed573"]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: {
+                    color: "black"
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: "black" }
+            },
+            y: {
+                ticks: { color: "black" }
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enter Data</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Enter Emission Data</h2>
+
+    <input type="number" id="carKm" placeholder="Car KM"><br>
+    <input type="number" id="busKm" placeholder="Bus KM"><br>
+    <input type="number" id="electricity" placeholder="Electricity (kWh)"><br>
+    <input type="number" id="waste" placeholder="Waste (kg)"><br>
+
+    <button onclick="calculate()">Calculate</button>
+</div>
+
+<div class="bottom-nav">
+    <button onclick="goResult()">View Result</button>
+    <button onclick="goReduce()">How to Reduce</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

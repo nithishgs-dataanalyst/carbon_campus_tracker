@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Carbon Reduction Plan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>♻ Carbon Reduction Plan</h1>
+
+    <div class="icon-grid">
+
+        <div class="icon-card" onclick="showTip('car')">
+            <span>🚗</span>
+            Reduce Car Usage
+        </div>
+
+        <div class="icon-card" onclick="showTip('electric')">
+            <span>⚡</span>
+            Save Electricity
+        </div>
+
+        <div class="icon-card" onclick="showTip('waste')">
+            <span>🗑</span>
+            Manage Waste
+        </div>
+
+        <div class="icon-card" onclick="showTip('food')">
+            <span>🥗</span>
+            Sustainable Food
+        </div>
+
+    </div>
+
+    <div class="card" id="tipBox" style="margin-top:20px; display:none;"></div>
+</div>
+
+<div class="bottom-nav">
+    <button onclick="goCalculator()">Calculator</button>
+    <button onclick="goDashboard()">Dashboard</button>
+</div>
+
+<script>
+
+function showTip(type) {
+
+    const box = document.getElementById("tipBox");
+    box.style.display = "block";
+
+    let content = "";
+
+    if (type === "car") {
+        content = `
+        <h2>🚗 Transport Reduction Plan</h2>
+        <ul>
+            <li>Use public transportation at least 3 days per week</li>
+            <li>Start carpooling with classmates</li>
+            <li>Walk or cycle for distances under 3 km</li>
+            <li>Switch to electric or hybrid vehicles</li>
+            <li>Maintain proper tire pressure to improve fuel efficiency</li>
+            <li>Avoid unnecessary trips</li>
+            <li>Combine multiple errands into one trip</li>
+            <li>Use ride-sharing services when possible</li>
+            <li>Drive at moderate speeds to reduce fuel consumption</li>
+            <li>Turn off engine during long waits</li>
+        </ul>
+        `;
+    }
+
+    else if (type === "electric") {
+        content = `
+        <h2>⚡ Electricity Saving Plan</h2>
+        <ul>
+            <li>Turn off lights when not in use</li>
+            <li>Replace bulbs with LED lighting</li>
+            <li>Reduce AC usage by 1–2 hours daily</li>
+            <li>Use natural ventilation whenever possible</li>
+            <li>Unplug chargers and idle electronics</li>
+            <li>Install energy-efficient appliances</li>
+            <li>Use solar panels if possible</li>
+            <li>Set computers to power-saving mode</li>
+            <li>Use smart power strips</li>
+            <li>Conduct energy audits in campus buildings</li>
+        </ul>
+        `;
+    }
+
+    else if (type === "waste") {
+        content = `
+        <h2>🗑 Waste Management Plan</h2>
+        <ul>
+            <li>Separate biodegradable and non-biodegradable waste</li>
+            <li>Start composting food waste</li>
+            <li>Reduce single-use plastic consumption</li>
+            <li>Use reusable water bottles</li>
+            <li>Participate in campus recycling programs</li>
+            <li>Donate unused books and materials</li>
+            <li>Encourage paperless assignments</li>
+            <li>Reuse notebooks and materials</li>
+            <li>Organize waste awareness campaigns</li>
+            <li>Use eco-friendly packaging products</li>
+        </ul>
+        `;
+    }
+
+    else if (type === "food") {
+        content = `
+        <h2>🥗 Sustainable Food Plan</h2>
+        <ul>
+            <li>Reduce non-vegetarian meals to 2 times per week</li>
+            <li>Choose locally sourced produce</li>
+            <li>Avoid food wastage</li>
+            <li>Plan meals efficiently</li>
+            <li>Prefer plant-based alternatives</li>
+            <li>Buy seasonal vegetables</li>
+            <li>Support organic farming</li>
+            <li>Use reusable food containers</li>
+            <li>Reduce processed food consumption</li>
+            <li>Encourage sustainable cafeteria practices</li>
+        </ul>
+        `;
+    }
+
+    box.innerHTML = content;
+}
+
+function goCalculator() {
+    window.location.href = "calculator.html";
+}
+
+function goDashboard() {
+    window.location.href = "result.html";
+}
+
+</script>
+
+</body>
+</html>

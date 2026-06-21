@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Carbon Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>📊 Carbon Dashboard</h1>
+
+    <div class="stats-grid">
+        <div class="stat-card" id="totalStat"></div>
+        <div class="stat-card" id="carStat"></div>
+        <div class="stat-card" id="electricStat"></div>
+        <div class="stat-card" id="wasteStat"></div>
+    </div>
+
+    <!-- Main Chart -->
+    <div class="chart-container">
+        <canvas id="carbonChart"></canvas>
+    </div>
+
+    <!-- Prediction Chart -->
+    <div class="chart-container">
+        <canvas id="predictionChart"></canvas>
+    </div>
+
+</div>
+
+<div class="bottom-nav">
+    <button onclick="goCalculator()">Calculator</button>
+    <button onclick="goReduction()">Reduction Plan</button>
+</div>
+
+<script>
+
+// ================= FETCH DATA =================
+let total = parseFloat(localStorage.getItem("totalCarbon")) || 0;
+let car = parseFloat(localStorage.getItem("carEmission")) || 0;
+let electric = parseFloat(localStorage.getItem("electricEmission")) || 0;
+let waste = parseFloat(localStorage.getItem("wasteEmission")) || 0;
+
+// ================= DISPLAY STATS =================
+document.getElementById("totalStat").innerText = "Total: " + total + " kg";
+document.getElementById("carStat").innerText = "Transport: " + car + " kg";
+document.getElementById("electricStat").innerText = "Electricity: " + electric + " kg";
+document.getElementById("wasteStat").innerText = "Waste: " + waste + " kg";
+
+// ================= MAIN BAR CHART =================
+new Chart(document.getElementById("carbonChart"), {
+    type: "bar",
+    data: {
+        labels: ["Transport", "Electricity", "Waste"],
+        datasets: [{
+            label: "Carbon Emissions (kg)",
+            data: [car, electric, waste],
+            backgroundColor: ["#ff6b6b", "#4ecdc4", "#ffe66d"]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: true }
+        }
+    }
+});
+
+// ================= AI PREDICTION =================
+let daily = total;
+let monthlyPrediction = daily * 30;
+let yearlyPrediction = daily * 365;
+let nextMonth = monthlyPrediction * 1.05;
+
+// Prediction Info Card
+const predictionBox = document.createElement("div");
+predictionBox.className = "stat-card";
+predictionBox.innerHTML = `
+<h2>🤖 AI Carbon Prediction</h2>
+<p>📅 Estimated Monthly Emission: <b>${monthlyPrediction.toFixed(2)} kg CO₂</b></p>
+<p>📆 Estimated Yearly Emission: <b>${yearlyPrediction.toFixed(2)} kg CO₂</b></p>
+<p>📈 If trend continues, Next Month: <b>${nextMonth.toFixed(2)} kg CO₂</b></p>
+<p style="color:yellow;">
+AI Suggestion: Reduce car travel by 20% to save approximately 
+${(car * 0.2 * 30).toFixed(2)} kg per month.
+</p>
+`;
+document.querySelector(".container").appendChild(predictionBox);
+
+// ================= PREDICTION LINE CHART =================
+new Chart(document.getElementById("predictionChart"), {
+    type: "line",
+    data: {
+        labels: ["Today", "1 Month", "1 Year"],
+        datasets: [{
+            label: "Predicted Emissions (kg)",
+            data: [daily, monthlyPrediction, yearlyPrediction],
+            borderColor: "#ff4757",
+            fill: false,
+            tension: 0.3
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+// ================= NAVIGATION =================
+function goCalculator() {
+    window.location.href = "calculator.html";
+}
+
+function goReduction() {
+    window.location.href = "reduce.html";
+}
+
+</script>
+
+</body>
+</html>
